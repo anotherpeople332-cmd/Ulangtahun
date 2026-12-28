@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2A1230">
+    <meta name="description" content="Sebuah ucapan ulang tahun istimewa untuk Devanda.">
+    <title>Untukmu, dengan penuh cinta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="experience">
+      <button class="music-toggle" type="button" aria-label="Musik belum dimulai" title="Musik akan tersedia setelah masuk" disabled>
+        <span class="music-icon" aria-hidden="true">♫</span>
+        <span class="sr-only">Musik belum dimulai</span>
+      </button>
+
+      <section class="screen screen-loading is-active" data-screen="loading" aria-labelledby="loading-title">
+        <div class="loading-content">
+          <div class="loading-candle" aria-hidden="true">
+            <span class="candle-flame"></span>
+            <span class="candle-wick"></span>
+            <span class="candle-body"></span>
+          </div>
+          <p class="eyebrow" data-copy="loading.eyebrow"></p>
+          <h1 id="loading-title" data-copy="loading.title"></h1>
+          <p class="loading-caption" data-copy="loading.caption"></p>
+          <div class="loading-meter" role="progressbar" aria-label="Memuat foto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="loading-meter-fill"></span>
+          </div>
+          <p class="loading-percent">0%</p>
+          <button class="primary-button loading-enter" type="button" hidden>
+            <span data-copy="loading.enter"></span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen screen-home" data-screen="home" aria-labelledby="home-title" hidden>
+        <div class="home-content">
+          <p class="eyebrow" data-copy="home.eyebrow"></p>
+          <figure class="hero-photo">
+            <img class="hero-image" alt="" fetchpriority="high">
+            <span class="hero-photo-fallback" role="status">
+              <span class="hero-fallback-icon" aria-hidden="true">♡</span>
+              <span class="hero-fallback-text"></span>
+            </span>
+            <figcaption class="photo-caption" data-copy="home.photoCaption"></figcaption>
+          </figure>
+          <p class="birthday-date"></p>
+          <h1 id="home-title" class="home-title"></h1>
+          <p class="home-note" data-copy="home.note"></p>
+          <button class="primary-button home-next" type="button">
+            <span data-copy="home.button"></span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen screen-candle" data-screen="candle" aria-labelledby="candle-title" hidden>
+        <div class="candle-content">
+          <p class="eyebrow" data-copy="candle.eyebrow"></p>
+          <h1 id="candle-title" data-copy="candle.title"></h1>
+          <p class="screen-description" data-copy="candle.description"></p>
+          <div class="cake-scene">
+            <span class="cake-sparkle sparkle-one" aria-hidden="true">✦</span>
+            <span class="cake-sparkle sparkle-two" aria-hidden="true">✧</span>
+            <button class="flame-button" type="button" aria-label="Tiup atau ketuk api lilin untuk memadamkannya">
+              <span class="flame" aria-hidden="true"></span>
+              <span class="smoke" aria-hidden="true"></span>
+            </button>
+            <span class="cake-candle" aria-hidden="true"></span>
+            <div class="cake">
+              <div class="cake-icing"></div>
+              <div class="cake-decoration"></div>
+              <div class="cake-base"></div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+          <p class="wish-message" role="status" aria-live="polite"></p>
+          <p class="screen-hint" data-copy="candle.hint"></p>
+          <button class="primary-button candle-next" type="button" disabled>
+            <span data-copy="candle.button"></span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen screen-cards" data-screen="cards" aria-labelledby="cards-title" hidden>
+        <div class="cards-content">
+          <p class="eyebrow" data-copy="cards.eyebrow"></p>
+          <h1 id="cards-title" data-copy="cards.title"></h1>
+          <p class="screen-description" data-copy="cards.description"></p>
+
+          <button class="envelope" type="button" aria-label="Buka amplop ucapan" aria-expanded="false">
+            <span class="envelope-back"></span>
+            <span class="envelope-paper"></span>
+            <span class="envelope-front"></span>
+            <span class="envelope-flap"></span>
+            <span class="envelope-seal" aria-hidden="true">♥</span>
+          </button>
+          <p class="envelope-hint" data-copy="cards.envelopeHint"></p>
+
+          <div class="greeting-card" aria-live="polite" hidden>
+            <span class="card-number"></span>
+            <div class="card-lines"></div>
+            <div class="card-heart" aria-hidden="true">♥</div>
+          </div>
+          <div class="card-controls" hidden>
+            <p class="card-progress" aria-live="polite"></p>
+            <button class="primary-button card-next" type="button">
+              <span></span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p class="cards-message" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="screen screen-days" data-screen="days" aria-labelledby="days-title" hidden>
+        <div class="days-content">
+          <p class="eyebrow" data-copy="days.eyebrow"></p>
+          <h1 id="days-title" data-copy="days.title"></h1>
+          <div class="days-counter" aria-live="off" aria-atomic="true">
+            <span class="days-number">0</span>
+            <span class="days-label" data-copy="days.label"></span>
+          </div>
+          <p class="days-since"></p>
+          <div class="days-art" aria-hidden="true">
+            <span class="days-heart">♥</span>
+            <span class="days-orbit orbit-one"></span>
+            <span class="days-orbit orbit-two"></span>
+          </div>
+          <button class="primary-button days-next" type="button">
+            <span data-copy="days.button"></span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen screen-map" data-screen="map" aria-labelledby="map-title" hidden>
+        <div class="map-content">
+          <p class="eyebrow" data-copy="map.eyebrow"></p>
+          <h1 id="map-title" data-copy="map.title"></h1>
+          <p class="map-hint" data-copy="map.hint"></p>
+          <div class="memory-scroller" tabindex="0" aria-label="Peta kenangan, gulir dari bawah ke atas">
+            <div class="memory-map">
+              <div class="map-treasure">
+                <span class="map-treasure-label" data-copy="map.topLabel"></span>
+                <span class="treasure-x" aria-hidden="true">X</span>
+                <div class="treasure-chest" aria-hidden="true">
+                  <span class="chest-lid"></span>
+                  <span class="chest-body"></span>
+                  <span class="chest-lock"></span>
+                </div>
+                <p class="treasure-message" data-copy="map.treasure"></p>
+                <button class="primary-button map-next" type="button">
+                  <span data-copy="map.button"></span><span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <div class="map-stories"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen-gallery" data-screen="gallery" aria-labelledby="gallery-title" hidden>
+        <div class="gallery-content">
+          <header class="gallery-heading">
+            <p class="eyebrow" data-copy="gallery.eyebrow"></p>
+            <h1 id="gallery-title" data-copy="gallery.title"></h1>
+          </header>
+          <div class="gallery-groups"></div>
+          <section class="heart-finale" aria-labelledby="heart-finale-title">
+            <p class="eyebrow" data-copy="gallery.heartTitle"></p>
+            <div class="heart-collage" aria-hidden="true"></div>
+            <p id="heart-finale-title" class="heart-caption" data-copy="gallery.heartCaption"></p>
+          </section>
+          <button class="primary-button gallery-next" type="button">
+            <span data-copy="gallery.button"></span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen screen-letter" data-screen="letter" aria-labelledby="letter-title" hidden>
+        <div class="letter-content">
+          <p class="eyebrow" data-copy="letter.eyebrow"></p>
+          <h1 id="letter-title" data-copy="letter.title"></h1>
+          <article class="letter-paper">
+            <p class="letter-greeting" data-copy="letter.greeting"></p>
+            <div class="letter-paragraphs"></div>
+            <p class="letter-closing" data-copy="letter.closing"></p>
+            <p class="letter-signature" data-copy="letter.signature"></p>
+          </article>
+          <button class="primary-button letter-next" type="button">
+            <span data-copy="letter.button"></span><span aria-hidden="true">→</span>
+          </button>
+          <p class="letter-message" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="screen screen-quiz" data-screen="quiz" aria-labelledby="quiz-title" hidden>
+        <div class="quiz-content">
+          <p class="eyebrow" data-copy="quiz.eyebrow"></p>
+          <h1 id="quiz-title" data-copy="quiz.title"></h1>
+          <p class="screen-description" data-copy="quiz.description"></p>
+          <div class="question-actions">
+            <button class="primary-button answer-yes" type="button">
+              <span data-copy="quiz.yes"></span><span aria-hidden="true">♥</span>
+            </button>
+            <div class="no-zone">
+              <button class="answer-no" type="button">
+                <span data-copy="quiz.no"></span><span aria-hidden="true">♡</span>
+              </button>
+            </div>
+          </div>
+          <p class="quiz-response" role="status" aria-live="polite"></p>
+          <button class="primary-button quiz-next" type="button" hidden>
+            <span data-copy="quiz.next"></span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen screen-surprise" data-screen="surprise" aria-labelledby="surprise-title" hidden>
+        <div class="flower-shadows" aria-hidden="true">
+          <span class="flower-shadow shadow-one"></span>
+          <span class="flower-shadow shadow-two"></span>
+          <span class="flower-shadow shadow-three"></span>
+        </div>
+        <div class="surprise-content">
+          <p class="eyebrow" data-copy="surprise.eyebrow"></p>
+          <h1 id="surprise-title" data-copy="surprise.title"></h1>
+          <button class="primary-button surprise-next" type="button">
+            <span data-copy="surprise.button"></span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen screen-coupons" data-screen="coupons" aria-labelledby="coupons-title" hidden>
+        <div class="coupons-content">
+          <header class="coupons-heading">
+            <p class="eyebrow" data-copy="coupons.eyebrow"></p>
+            <h1 id="coupons-title" data-copy="coupons.title"></h1>
+            <p class="screen-description" data-copy="coupons.instructions"></p>
+          </header>
+          <div class="coupon-grid"></div>
+          <section class="birthday-finale" aria-labelledby="birthday-finale-title">
+            <div class="finale-heart" aria-hidden="true">♥</div>
+            <h2 id="birthday-finale-title" class="birthday-finale-title"></h2>
+            <p class="birthday-wish"></p>
+            <p class="birthday-closing"></p>
+          </section>
+        </div>
+      </section>
+
+      <dialog class="photo-dialog">
+        <button class="photo-dialog-close" type="button">
+          <span aria-hidden="true">×</span><span class="sr-only"></span>
+        </button>
+        <img class="photo-dialog-image" alt="">
+        <p class="photo-dialog-fallback" hidden></p>
+      </dialog>
+
+      <div class="confetti-layer" aria-hidden="true"></div>
+      <div class="heart-rain-layer" aria-hidden="true"></div>
+      <p class="music-message" role="status"></p>
+      <audio class="birthday-audio" loop preload="none"></audio>
+    </main>
+  </body>
+</html>
